@@ -85,7 +85,7 @@ RUN yes | sdkmanager --licenses && \
 # -------------------------------------------------------------------
 # 4. Gradle Installation
 # -------------------------------------------------------------------
-ARG GRADLE_VERSION=8.13
+ARG GRADLE_VERSION=8.14.3
 ENV GRADLE_HOME=/opt/gradle/gradle-${GRADLE_VERSION}
 RUN curl -o gradle.zip -L https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip && \
     unzip -d /opt/gradle gradle.zip && \
@@ -99,7 +99,7 @@ RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
     && rm -rf /var/lib/apt/lists/*
 
 # Capacitor CLI & CocoaPods
-RUN npm install -g @capacitor/cli@8.5.2
+RUN npm install -g @capacitor/cli@8.5.3
 RUN gem install cocoapods
 
 # Final Environment Variables Setup

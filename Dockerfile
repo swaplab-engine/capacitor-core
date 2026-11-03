@@ -99,7 +99,7 @@ RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
     && rm -rf /var/lib/apt/lists/*
 
 # Capacitor CLI & CocoaPods
-RUN npm install -g @capacitor/cli@8.5.3
+RUN npm install -g @capacitor/cli@8.6.0
 RUN gem install cocoapods
 
 # Final Environment Variables Setup

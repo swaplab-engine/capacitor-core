@@ -68,8 +68,8 @@ RUN pip3 install semgrep
 # 3. Android SDK & Build Tools Installation
 # -------------------------------------------------------------------
 ARG ANDROID_SDK_VERSION=11076708
-ARG ANDROID_BUILD_TOOLS_36=36.0.0
-ARG ANDROID_BUILD_TOOLS_37=37.0.0
+ARG ANDROID_BUILD_TOOLS_VERSION=37.0.0
+ARG ANDROID_PLATFORM_VERSION=37.0
 ENV ANDROID_HOME=/usr/lib/android-sdk
 ENV PATH=$PATH:${ANDROID_HOME}/cmdline-tools/latest/bin:${ANDROID_HOME}/platform-tools
 
@@ -79,13 +79,16 @@ RUN mkdir -p ${ANDROID_HOME}/cmdline-tools && \
     mv ${ANDROID_HOME}/cmdline-tools/cmdline-tools ${ANDROID_HOME}/cmdline-tools/latest && \
     rm android_tools.zip
 
-RUN (yes | sdkmanager --licenses || true) && \
+RUN yes | sdkmanager --licenses && \
     sdkmanager --install \
     "platform-tools" \
+    "platforms;android-${ANDROID_PLATFORM_VERSION}" \
     "platforms;android-36" \
-    "build-tools;${ANDROID_BUILD_TOOLS_36}" \
-    "platforms;android-37" \
-    "build-tools;${ANDROID_BUILD_TOOLS_37}"
+    "build-tools;${ANDROID_BUILD_TOOLS_VERSION}" \
+    "build-tools;36.0.0" && \
+    cp -a ${ANDROID_HOME}/platforms/android-${ANDROID_PLATFORM_VERSION} ${ANDROID_HOME}/platforms/android-37 && \
+    sed -i 's/37\.0/37/g' ${ANDROID_HOME}/platforms/android-37/source.properties && \
+    sed -i 's/37\.0/37/g' ${ANDROID_HOME}/platforms/android-37/package.xml
 
 # -------------------------------------------------------------------
 # 4. Gradle Installation

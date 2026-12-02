@@ -68,8 +68,8 @@ RUN pip3 install semgrep
 # 3. Android SDK & Build Tools Installation
 # -------------------------------------------------------------------
 ARG ANDROID_SDK_VERSION=11076708
-ARG ANDROID_BUILD_TOOLS_VERSION=36.0.0
-ARG ANDROID_PLATFORM_VERSION=36
+ARG ANDROID_BUILD_TOOLS_36=36.0.0
+ARG ANDROID_BUILD_TOOLS_37=37.0.0
 ENV ANDROID_HOME=/usr/lib/android-sdk
 ENV PATH=$PATH:${ANDROID_HOME}/cmdline-tools/latest/bin:${ANDROID_HOME}/platform-tools
 
@@ -80,12 +80,17 @@ RUN mkdir -p ${ANDROID_HOME}/cmdline-tools && \
     rm android_tools.zip
 
 RUN yes | sdkmanager --licenses && \
-    sdkmanager --install "platform-tools" "platforms;android-${ANDROID_PLATFORM_VERSION}" "build-tools;${ANDROID_BUILD_TOOLS_VERSION}"
+    sdkmanager --install \
+    "platform-tools" \
+    "platforms;android-36" \
+    "build-tools;${ANDROID_BUILD_TOOLS_36}" \
+    "platforms;android-37" \
+    "build-tools;${ANDROID_BUILD_TOOLS_37}"
 
 # -------------------------------------------------------------------
 # 4. Gradle Installation
 # -------------------------------------------------------------------
-ARG GRADLE_VERSION=8.14.3
+ARG GRADLE_VERSION=9.8.2
 ENV GRADLE_HOME=/opt/gradle/gradle-${GRADLE_VERSION}
 RUN curl -o gradle.zip -L https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip && \
     unzip -d /opt/gradle gradle.zip && \
@@ -94,12 +99,12 @@ RUN curl -o gradle.zip -L https://services.gradle.org/distributions/gradle-${GRA
 # -------------------------------------------------------------------
 # 5. Node.js, CLI, and Plugin Utilities
 # -------------------------------------------------------------------
-RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
+RUN curl -fsSL https://deb.nodesource.com/setup_24.x | bash - \
     && apt-get update && apt-get install -y --no-install-recommends nodejs \
     && rm -rf /var/lib/apt/lists/*
 
 # Capacitor CLI & CocoaPods
-RUN npm install -g @capacitor/cli@8.6.0
+RUN npm install -g @capacitor/cli@9.0.0
 RUN gem install cocoapods
 
 # Final Environment Variables Setup

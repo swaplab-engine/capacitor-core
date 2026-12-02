@@ -18,18 +18,19 @@ This image (`swaplab-engine/capacitor-core`) serves as the foundation for our bu
 
 This image is built on top of **Ubuntu 22.04 (Jammy)** and includes the following pre-configured environment:
 ---
-> img tag: v2.1.2
+> img tag: v9.0.0
 ---
 
 | Component | Details | Purpose |
 | :--- | :--- | :--- |
-| **Android SDK** | Platform 36, Build Tools 36.0.0 | Compiling Android Apps |
-| **Gradle** | Version 8.14.3 | Android Build System |
-| **Node.js** | v22.x (LTS) | JavaScript Runtime |
-| **Capacitor CLI** | v8.6.0 | Core Capacitor Framework |
+| **Android SDK** | Platform 36/37, Build Tools 36.0.0/37.0.0 | Compiling Android Apps |
+| **Gradle** | Version 9.8.2 | Android Build System |
+| **Node.js** | v24.x (LTS) | JavaScript Runtime |
+| **Capacitor CLI** | v9.0.0 | Core Capacitor Framework |
 | **Ruby & CocoaPods**| Latest | iOS Dependency Management |
 
 ---
+* **Tag image:** [v9.0.0](https://github.com/swaplab-engine/capacitor-core/releases/tag/v9.0.0)
 * **Tag image:** [v2.1.2](https://github.com/swaplab-engine/capacitor-core/releases/tag/v2.1.2)
 * **Tag image:** [v2.1.1](https://github.com/swaplab-engine/capacitor-core/releases/tag/v2.1.1)
 * **Tag image:** [v2.1.0](https://github.com/swaplab-engine/capacitor-core/releases/tag/v2.1.0)

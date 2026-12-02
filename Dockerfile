@@ -79,7 +79,7 @@ RUN mkdir -p ${ANDROID_HOME}/cmdline-tools && \
     mv ${ANDROID_HOME}/cmdline-tools/cmdline-tools ${ANDROID_HOME}/cmdline-tools/latest && \
     rm android_tools.zip
 
-RUN yes | sdkmanager --licenses && \
+RUN (yes | sdkmanager --licenses || true) && \
     sdkmanager --install \
     "platform-tools" \
     "platforms;android-36" \
